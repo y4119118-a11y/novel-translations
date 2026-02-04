@@ -22,11 +22,12 @@
               success: '#22c55e',
               danger: '#ef4444',
               warning: '#f59e0b',
-              border: 'rgba(255,255,255,0.1)',
+              border: 'rgba(139,92,246,0.1)',
               text: {
-                  primary: '#f3f4f6',
-                  muted: '#9ca3af',
-              }
+                  primary: '#e9d5ff',
+                  muted: '#c4b5fd',
+              },
+              white: '#a78bfa',
             },
             fontFamily: {
               ui: ['Inter', 'sans-serif'],
@@ -34,12 +35,23 @@
             },
             backgroundImage: {
                 'hero-gradient': 'linear-gradient(135deg, #130e20 0%, #2e1065 100%)',
-                'card-gradient': 'linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)',
+                'card-gradient': 'linear-gradient(180deg, rgba(139,92,246,0.08) 0%, rgba(139,92,246,0.03) 100%)',
             }
           },
         },
       }
     </script>
+    <style>
+      /* Override Tailwind's default white color with purple */
+      :root {
+        --tw-colors-white: #a78bfa;
+      }
+      
+      html, body {
+        background-color: #130e20 !important;
+        color: #a78bfa !important;
+      }
+    </style>
   <script type="importmap">
 {
   "imports": {
@@ -55,7 +67,38 @@
 }
 </script>
 </head>
-  <body>
+  <body>    <script>
+      // Replace white color in inline styles before render
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+            const element = mutation.target;
+            if (element.style.color === 'rgb(255, 255, 255)' || element.style.color === '#ffffff' || element.style.color === 'white') {
+              element.style.color = '#a78bfa';
+            }
+          }
+          if (mutation.addedNodes.length) {
+            mutation.addedNodes.forEach((node) => {
+              if (node.nodeType === 1) {
+                const styles = window.getComputedStyle(node);
+                if (styles.color === 'rgb(255, 255, 255)') {
+                  node.style.color = '#a78bfa !important';
+                }
+              }
+            });
+          }
+        });
+      });
+      
+      document.addEventListener('DOMContentLoaded', () => {
+        observer.observe(document.body, {
+          attributes: true,
+          attributeFilter: ['style'],
+          subtree: true,
+          childList: true
+        });
+      });
+    </script>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

@@ -282,7 +282,9 @@ const ChapterEditor: React.FC<ChapterEditorProps> = ({ project, onBack, onUpdate
                             try {
                                 const res = await translateChapter(activeChapter, project, glossaryTerms);
                                 handleUpdateContent({ titleTranslated: res.title, contentTranslated: res.content, status: 'translated' });
-                            } catch (e) { alert("Lỗi dịch AI"); }
+                            } catch (e: any) { 
+                                alert(`Lỗi dịch AI: ${e.message || "Vui lòng kiểm tra Gemini API key trong Settings"}`);
+                            }
                             finally { setIsTranslatingChapter(false); }
                         }}
                         className="h-9 px-4 rounded-lg bg-primary text-white text-[10px] font-bold flex items-center gap-2"

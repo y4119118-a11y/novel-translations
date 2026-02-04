@@ -340,6 +340,12 @@ const SettingsTab: React.FC<{
     onOpenReader: () => void;
 }> = ({ project, onUpdateProjectPartial, onOpenReader }) => {
     const [savingKey, setSavingKey] = useState<string | null>(null);
+    const [apiKey, setApiKey] = useState<string>(() => {
+        if (typeof window !== 'undefined') {
+            return localStorage.getItem('GEMINI_API_KEY') || '';
+        }
+        return '';
+    });
 
     const toggle = async (key: keyof Project['settings']) => {
         setSavingKey(key);
@@ -362,8 +368,45 @@ const SettingsTab: React.FC<{
         }
     };
 
+    const handleSaveApiKey = () => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('GEMINI_API_KEY', apiKey);
+            alert('API Key đã được lưu!');
+        }
+    };
+
     return (
         <div className="max-w-3xl mx-auto space-y-6">
+            {/* API Key Section */}
+            <div className="bg-bg-panel border border-primary/20 rounded-2xl p-6">
+                <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <span className="material-symbols-outlined !text-xl text-primary">key</span>
+                    Cấu Hình API
+                </h3>
+                <div className="space-y-4">
+                    <div className="p-4 bg-primary/5 border border-primary/20 rounded-xl">
+                        <label className="text-xs font-bold text-text-muted uppercase tracking-wider block mb-2">Gemini API Key</label>
+                        <input 
+                            type="password"
+                            value={apiKey}
+                            onChange={(e) => setApiKey(e.target.value)}
+                            placeholder="Nhập Gemini API key của bạn..."
+                            className="w-full bg-black/20 border border-white/10 rounded-lg p-3 text-sm text-white placeholder-text-muted focus:outline-none focus:border-primary transition-colors"
+                        />
+                        <p className="text-[10px] text-text-muted mt-2">
+                            Lấy API key từ <a href="https://ai.google.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Google AI Studio</a>
+                        </p>
+                    </div>
+                    <button 
+                        onClick={handleSaveApiKey}
+                        className="w-full px-4 py-3 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-colors"
+                    >
+                        <span className="material-symbols-outlined !text-sm inline mr-2">save</span>
+                        Lưu API Key
+                    </button>
+                </div>
+            </div>
+
             <div className="bg-bg-panel border border-white/5 rounded-2xl p-6">
                 <h3 className="text-lg font-bold text-white mb-4">Cài Đặt Chung</h3>
                 <div className="space-y-4">
